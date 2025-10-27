@@ -1,0 +1,48 @@
+-- @path XPDL=/fr.n7.pdl1/model/generated/PDL1.ecore
+-- @path SPDL=/fr.n7.simplePDL/model/SimplePDL.ecore
+
+module PDL1toSimplePDL;
+create OUT : SPDL from IN : XPDL;
+
+-- Conversion du type de lien
+helper def: convertLinkType(x : XPDL!WorkSequenceType) : SPDL!WorkSequenceType =
+  if x = #start2start then #s2s
+  else if x = #start2finish then #s2f
+  else if x = #finish2start then #f2s
+  else #f2f
+  endif endif endif;
+
+-- Transformation du Process
+rule XProc2SProc {
+  from xp : XPDL!Process
+  to   sp : SPDL!Process(
+         name <- xp.name,
+         processElements <- xp.processElements
+       )
+}
+
+-- Transformation des activités
+rule XWD2SWD {
+  from xwd : XPDL!WorkDefinition
+  to   swd : SPDL!WorkDefinition(
+         name <- xwd.name
+       )
+}
+
+-- Transformation des séquences
+rule XWS2SWS {
+  from xws : XPDL!WorkSequence
+  to   sws : SPDL!WorkSequence(
+         linkType   <- thisModule.convertLinkType(xws.linkType),
+         predecessor <- xws.predecessor,
+         successor   <- xws.successor
+       )
+}
+
+-- Transformation des notes
+rule XNote2SNote {
+  from xn : XPDL!Guidance
+  to   sn : SPDL!Guidance(
+         name <- xn.texte
+       )
+}

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PetriNet:Noeuds
+    xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:PetriNet="http://PetriNet"
+    name="Reseau_OK">
+  <noeud xsi:type="PetriNet:Places"
+      noeuds="/"
+      jetons="2"
+      arcs="//@noeud.5 //@noeud.6"
+      name="P1"/>
+  <noeud xsi:type="PetriNet:Places"
+      noeuds="/"
+      jetons="2"
+      arcs="//@noeud.4"
+      name="P2"/>
+  <noeud xsi:type="PetriNet:Transitions"
+      noeuds="/"
+      arcs="//@noeud.5 //@noeud.4"
+      name="T1"/>
+  <noeud xsi:type="PetriNet:Transitions"
+      noeuds="/"
+      arcs="//@noeud.6"
+      name="T2"/>
+  <noeud xsi:type="PetriNet:Arcs"
+      noeuds="/"
+      places="//@noeud.1"
+      transitions="//@noeud.2"
+      name="A1"
+      place2transition="true"/>
+  <noeud xsi:type="PetriNet:Arcs"
+      noeuds="/"
+      places="//@noeud.0"
+      transitions="//@noeud.2"
+      name="A2"
+      envoie="2"/>
+  <noeud xsi:type="PetriNet:Arcs"
+      noeuds="/"
+      places="//@noeud.0"
+      transitions="//@noeud.3"
+      name="A3"
+      readArc="true"
+      place2transition="true"/>
+</PetriNet:Noeuds>

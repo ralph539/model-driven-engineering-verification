@@ -1,0 +1,45 @@
+[comment encoding = UTF-8 /]
+
+[module PetriNet2Tina('http://PetriNet')]
+
+[template public processToTINA(aNoeuds : Noeuds)]
+[comment @main/]
+
+[file (aNoeuds.name + '.net', false, 'UTF-8')]
+
+net [aNoeuds.name/]
+
+[for (pl : Places | aNoeuds.noeud->select(e | e.oclIsTypeOf(Places))->collect(e | e.oclAsType(Places)))]
+pl [pl.name/] ([pl.jetons/])
+[/for]
+
+[for (tr : Transitions | aNoeuds.noeud->select(e | e.oclIsTypeOf(Transitions))->collect(e | e.oclAsType(Transitions)))]
+tr [tr.name/] [ '[' /]0,w[ '[' /] [getInputArcs(tr)/] -> [getOutputArcs(tr)/]
+[/for]
+
+[/file]
+[/template]
+
+
+[query public getInputArcs(t : Transitions) : String =
+t.arcs
+->select(a | a.place2transition)
+->collect(a |
+  if a.readArc then a.places.name.concat('?1')
+  else if a.envoie > 1 then a.places.name.concat('*').concat(a.envoie.toString())
+  else a.places.name
+  endif endif
+)
+->sep(' ')
+/]
+
+[query public getOutputArcs(t : Transitions) : String =
+t.arcs
+->select(a | not a.place2transition)
+->collect(a |
+  if a.envoie > 1 then a.places.name.concat('*').concat(a.envoie.toString())
+  else a.places.name
+  endif
+)
+->sep(' ')
+/]

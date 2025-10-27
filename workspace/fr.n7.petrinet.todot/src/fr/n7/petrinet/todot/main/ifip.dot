@@ -1,0 +1,28 @@
+digraph ifip {
+	p1  [shape=circle label="p1(2)"];
+	p2  [shape=circle label="p2(1)"];
+	p3  [shape=circle label="p3(0)"];
+	p4  [shape=circle label="p4(0)"];
+	p5  [shape=circle label="p5(0)"];
+	
+	t1 [shape=box label="t1"];
+	t2 [shape=box label="t2"];
+	t3 [shape=box label="t3"];
+	t4 [shape=box label="t4"];
+	t5 [shape=box label="t5"];
+	
+	p1 -> t1;
+	t5 -> p1;
+	p3 -> t5;
+	t1 -> p3;
+	p3 -> t4;
+	t4 -> p3;
+	t1 -> p5;
+	p5 -> t4 [style=dotted];
+	p5 -> t3;
+	t3 -> p3;
+	p2 -> t1 [label=2];
+	t2 -> p2;
+	p4 -> t2;
+	t1 -> p4;
+}

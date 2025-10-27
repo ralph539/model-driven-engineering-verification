@@ -1,0 +1,34 @@
+
+net ProjetValide
+
+pl Analyse_ready (1)
+pl Analyse_started (0)
+pl Analyse_finished (0)
+pl Conception_ready (1)
+pl Conception_started (0)
+pl Conception_finished (0)
+pl Developpement_ready (1)
+pl Developpement_started (0)
+pl Developpement_finished (0)
+pl Tests_ready (1)
+pl Tests_started (0)
+pl Tests_finished (0)
+pl Integration_ready (1)
+pl Integration_started (0)
+pl Integration_finished (0)
+pl ChefDeProjet (2)
+pl Developpeur (4)
+pl Testeur (3)
+pl Machine (5)
+
+tr start_Analyse [0,w[ Analyse_ready Integration_finished ChefDeProjet -> Analyse_started
+tr finish_Analyse [0,w[ Analyse_started -> Analyse_finished
+tr start_Conception [0,w[ Conception_ready Machine*2 -> Conception_started
+tr finish_Conception [0,w[ Conception_started -> Conception_finished
+tr start_Developpement [0,w[ Developpement_ready Integration_finished Developpeur*2 -> Developpement_started
+tr finish_Developpement [0,w[ Developpement_started -> Developpement_finished
+tr start_Tests [0,w[ Tests_ready Developpement_started Testeur -> Tests_started
+tr finish_Tests [0,w[ Tests_started -> Tests_finished
+tr start_Integration [0,w[ Integration_ready Tests_finished -> Integration_started
+tr finish_Integration [0,w[ Integration_started -> Integration_finished
+

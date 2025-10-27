@@ -1,0 +1,22 @@
+[comment encoding = UTF-8 /]
+[module PetriNetToDOT('http://PetriNet')]
+
+
+[template public NoeudsToDOT(aNoeuds : Noeuds)]
+[comment @main/]
+[file (aNoeuds.name + '.dot', false, 'UTF-8')]
+digraph [aNoeuds.name/] {
+	[for (pl : Places | aNoeuds.noeud->select(e | e.oclIsTypeOf(Places))->collect(e | e.oclAsType(Places)))]
+	[pl.name/] [ ' [shape=circle label="' + pl.name + '(' + pl.jetons + ')"]'/];
+	[/for]
+	
+	[for (tr : Transitions | aNoeuds.noeud->select(e | e.oclIsTypeOf(Transitions))->collect(e | e.oclAsType(Transitions)))]
+	[tr.name/][ ' [shape=box label="' + tr.name + '"]'/];
+	[/for]
+	
+	[for (a : Arcs | aNoeuds.noeud->select(e | e.oclIsTypeOf(Arcs))->collect(e | e.oclAsType(Arcs)))]
+	[if (a.place2transition)][ a.places.name + ' -> ' + a.transitions.name/][else][ a.transitions.name + ' -> ' + a.places.name/][/if][if (a.readArc)][' [style=dotted]'/][/if][if (a.envoie > 1)][' [label=' + a.envoie + ']'/][/if];
+	[/for]
+}
+[/file]
+[/template]

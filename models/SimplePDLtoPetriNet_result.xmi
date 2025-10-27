@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<PetriNet:Noeuds xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:PetriNet="http://PetriNet" name="Exemple">
+  <noeud xsi:type="PetriNet:Places" jetons="1" arcs="//@noeud.6" name="Conception_ready"/>
+  <noeud xsi:type="PetriNet:Places" arcs="//@noeud.9 //@noeud.46 //@noeud.47" name="Conception_started"/>
+  <noeud xsi:type="PetriNet:Places" arcs="//@noeud.7 //@noeud.8" name="Conception_running"/>
+  <noeud xsi:type="PetriNet:Places" arcs="//@noeud.10 //@noeud.44 //@noeud.48" name="Conception_finished"/>
+  <noeud xsi:type="PetriNet:Transitions" arcs="//@noeud.6 //@noeud.7 //@noeud.9 //@noeud.54 //@noeud.55" name="start_Conception"/>
+  <noeud xsi:type="PetriNet:Transitions" arcs="//@noeud.8 //@noeud.10" name="finish_Conception"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.0" transitions="//@noeud.4" name="A_Conception_ready_to_start" place2transition="true"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.2" transitions="//@noeud.4" name="A_Conception_ready_to_start"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.2" transitions="//@noeud.5" name="A_Conception_ready_to_start" place2transition="true"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.1" transitions="//@noeud.4" name="A_Conception_start_to_started"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.3" transitions="//@noeud.5" name="A_Conception_finish_to_finished"/>
+  <noeud xsi:type="PetriNet:Places" jetons="1" arcs="//@noeud.17" name="Programmation_ready"/>
+  <noeud xsi:type="PetriNet:Places" arcs="//@noeud.20" name="Programmation_started"/>
+  <noeud xsi:type="PetriNet:Places" arcs="//@noeud.18 //@noeud.19" name="Programmation_running"/>
+  <noeud xsi:type="PetriNet:Places" arcs="//@noeud.21 //@noeud.45" name="Programmation_finished"/>
+  <noeud xsi:type="PetriNet:Transitions" arcs="//@noeud.17 //@noeud.18 //@noeud.20 //@noeud.44 //@noeud.58 //@noeud.59" name="start_Programmation"/>
+  <noeud xsi:type="PetriNet:Transitions" arcs="//@noeud.19 //@noeud.21" name="finish_Programmation"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.11" transitions="//@noeud.15" name="A_Programmation_ready_to_start" place2transition="true"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.13" transitions="//@noeud.15" name="A_Programmation_ready_to_start"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.13" transitions="//@noeud.16" name="A_Programmation_ready_to_start" place2transition="true"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.12" transitions="//@noeud.15" name="A_Programmation_start_to_started"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.14" transitions="//@noeud.16" name="A_Programmation_finish_to_finished"/>
+  <noeud xsi:type="PetriNet:Places" jetons="1" arcs="//@noeud.28" name="RedactionTests_ready"/>
+  <noeud xsi:type="PetriNet:Places" arcs="//@noeud.31" name="RedactionTests_started"/>
+  <noeud xsi:type="PetriNet:Places" arcs="//@noeud.29 //@noeud.30" name="RedactionTests_running"/>
+  <noeud xsi:type="PetriNet:Places" arcs="//@noeud.32" name="RedactionTests_finished"/>
+  <noeud xsi:type="PetriNet:Transitions" arcs="//@noeud.28 //@noeud.29 //@noeud.31 //@noeud.46 //@noeud.60 //@noeud.61" name="start_RedactionTests"/>
+  <noeud xsi:type="PetriNet:Transitions" arcs="//@noeud.30 //@noeud.32 //@noeud.45" name="finish_RedactionTests"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.22" transitions="//@noeud.26" name="A_RedactionTests_ready_to_start" place2transition="true"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.24" transitions="//@noeud.26" name="A_RedactionTests_ready_to_start"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.24" transitions="//@noeud.27" name="A_RedactionTests_ready_to_start" place2transition="true"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.23" transitions="//@noeud.26" name="A_RedactionTests_start_to_started"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.25" transitions="//@noeud.27" name="A_RedactionTests_finish_to_finished"/>
+  <noeud xsi:type="PetriNet:Places" jetons="1" arcs="//@noeud.39" name="RedactionDoc_ready"/>
+  <noeud xsi:type="PetriNet:Places" arcs="//@noeud.42" name="RedactionDoc_started"/>
+  <noeud xsi:type="PetriNet:Places" arcs="//@noeud.40 //@noeud.41" name="RedactionDoc_running"/>
+  <noeud xsi:type="PetriNet:Places" arcs="//@noeud.43" name="RedactionDoc_finished"/>
+  <noeud xsi:type="PetriNet:Transitions" arcs="//@noeud.39 //@noeud.40 //@noeud.42 //@noeud.47 //@noeud.56 //@noeud.57" name="start_RedactionDoc"/>
+  <noeud xsi:type="PetriNet:Transitions" arcs="//@noeud.41 //@noeud.43 //@noeud.48" name="finish_RedactionDoc"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.33" transitions="//@noeud.37" name="A_RedactionDoc_ready_to_start" place2transition="true"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.35" transitions="//@noeud.37" name="A_RedactionDoc_ready_to_start"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.35" transitions="//@noeud.38" name="A_RedactionDoc_ready_to_start" place2transition="true"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.34" transitions="//@noeud.37" name="A_RedactionDoc_start_to_started"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.36" transitions="//@noeud.38" name="A_RedactionDoc_finish_to_finished"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.3" transitions="//@noeud.15" name="WS_Conception_finishToStart_Programmation" place2transition="true"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.14" transitions="//@noeud.27" name="WS_Programmation_finishToFinish_RedactionTests" place2transition="true"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.1" transitions="//@noeud.26" name="WS_Conception_startToStart_RedactionTests" place2transition="true"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.1" transitions="//@noeud.37" name="WS_Conception_startToStart_RedactionDoc" place2transition="true"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.3" transitions="//@noeud.38" name="WS_Conception_finishToFinish_RedactionDoc" place2transition="true"/>
+  <noeud xsi:type="PetriNet:Places" jetons="3" arcs="//@noeud.54" name="concepteur"/>
+  <noeud xsi:type="PetriNet:Places" jetons="2" arcs="//@noeud.58" name="developpeur"/>
+  <noeud xsi:type="PetriNet:Places" jetons="4" arcs="//@noeud.55 //@noeud.56 //@noeud.59 //@noeud.60" name="machine"/>
+  <noeud xsi:type="PetriNet:Places" jetons="1" arcs="//@noeud.57" name="redacteur"/>
+  <noeud xsi:type="PetriNet:Places" jetons="2" arcs="//@noeud.61" name="testeur"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.49" transitions="//@noeud.4" name="A_concepteur_Conception" readArc="true" place2transition="true" envoie="2"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.51" transitions="//@noeud.4" name="A_machine_Conception" readArc="true" place2transition="true" envoie="2"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.51" transitions="//@noeud.37" name="A_machine_RedactionDoc" readArc="true" place2transition="true"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.52" transitions="//@noeud.37" name="A_redacteur_RedactionDoc" readArc="true" place2transition="true"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.50" transitions="//@noeud.15" name="A_developpeur_Programmation" readArc="true" place2transition="true" envoie="2"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.51" transitions="//@noeud.15" name="A_machine_Programmation" readArc="true" place2transition="true" envoie="3"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.51" transitions="//@noeud.26" name="A_machine_RedactionTests" readArc="true" place2transition="true" envoie="2"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.53" transitions="//@noeud.26" name="A_testeur_RedactionTests" readArc="true" place2transition="true"/>
+</PetriNet:Noeuds>

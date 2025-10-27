@@ -1,0 +1,25 @@
+[] ( 
+            (Analyse_ready /\ -(Analyse_finished \/ Analyse_running)) \/ 
+            (Analyse_finished /\ -(Analyse_ready \/ Analyse_running)) \/ 
+            (Analyse_running /\ -(Analyse_ready \/ Analyse_finished))
+        );
+[] ( 
+            (Conception_ready /\ -(Conception_finished \/ Conception_running)) \/ 
+            (Conception_finished /\ -(Conception_ready \/ Conception_running)) \/ 
+            (Conception_running /\ -(Conception_ready \/ Conception_finished))
+        );
+[] ( 
+            (Developpement_ready /\ -(Developpement_finished \/ Developpement_running)) \/ 
+            (Developpement_finished /\ -(Developpement_ready \/ Developpement_running)) \/ 
+            (Developpement_running /\ -(Developpement_ready \/ Developpement_finished))
+        );
+[] ( 
+            (Tests_ready /\ -(Tests_finished \/ Tests_running)) \/ 
+            (Tests_finished /\ -(Tests_ready \/ Tests_running)) \/ 
+            (Tests_running /\ -(Tests_ready \/ Tests_finished))
+        );
+[] ( 
+            (Integration_ready /\ -(Integration_finished \/ Integration_running)) \/ 
+            (Integration_finished /\ -(Integration_ready \/ Integration_running)) \/ 
+            (Integration_running /\ -(Integration_ready \/ Integration_finished))
+        );

@@ -1,0 +1,7 @@
+digraph ProjetValide {
+
+    Integration -> Analyse [ arrowhead=vee label=f2s] ;
+    Tests -> Integration [ arrowhead=vee label=f2s] ;
+    Integration -> Developpement [ arrowhead=vee label=f2s] ;
+    Developpement -> Tests [ arrowhead=vee label=s2s] ;
+}

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<PetriNet:Noeuds xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:PetriNet="http://PetriNet" name="ProjetValide">
+  <noeud xsi:type="PetriNet:Places" jetons="1" arcs="//@noeud.6" name="Analyse_ready"/>
+  <noeud xsi:type="PetriNet:Places" arcs="//@noeud.9" name="Analyse_started"/>
+  <noeud xsi:type="PetriNet:Places" arcs="//@noeud.7 //@noeud.8" name="Analyse_running"/>
+  <noeud xsi:type="PetriNet:Places" arcs="//@noeud.10" name="Analyse_finished"/>
+  <noeud xsi:type="PetriNet:Transitions" arcs="//@noeud.6 //@noeud.7 //@noeud.9 //@noeud.55 //@noeud.63" name="start_Analyse"/>
+  <noeud xsi:type="PetriNet:Transitions" arcs="//@noeud.8 //@noeud.10" name="finish_Analyse"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.0" transitions="//@noeud.4" name="A_Analyse_ready_to_start" place2transition="true"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.2" transitions="//@noeud.4" name="A_Analyse_ready_to_start"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.2" transitions="//@noeud.5" name="A_Analyse_ready_to_start" place2transition="true"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.1" transitions="//@noeud.4" name="A_Analyse_start_to_started"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.3" transitions="//@noeud.5" name="A_Analyse_finish_to_finished"/>
+  <noeud xsi:type="PetriNet:Places" jetons="1" arcs="//@noeud.17" name="Conception_ready"/>
+  <noeud xsi:type="PetriNet:Places" arcs="//@noeud.20" name="Conception_started"/>
+  <noeud xsi:type="PetriNet:Places" arcs="//@noeud.18 //@noeud.19" name="Conception_running"/>
+  <noeud xsi:type="PetriNet:Places" arcs="//@noeud.21" name="Conception_finished"/>
+  <noeud xsi:type="PetriNet:Transitions" arcs="//@noeud.17 //@noeud.18 //@noeud.20 //@noeud.66" name="start_Conception"/>
+  <noeud xsi:type="PetriNet:Transitions" arcs="//@noeud.19 //@noeud.21" name="finish_Conception"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.11" transitions="//@noeud.15" name="A_Conception_ready_to_start" place2transition="true"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.13" transitions="//@noeud.15" name="A_Conception_ready_to_start"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.13" transitions="//@noeud.16" name="A_Conception_ready_to_start" place2transition="true"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.12" transitions="//@noeud.15" name="A_Conception_start_to_started"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.14" transitions="//@noeud.16" name="A_Conception_finish_to_finished"/>
+  <noeud xsi:type="PetriNet:Places" jetons="1" arcs="//@noeud.28" name="Developpement_ready"/>
+  <noeud xsi:type="PetriNet:Places" arcs="//@noeud.31 //@noeud.58" name="Developpement_started"/>
+  <noeud xsi:type="PetriNet:Places" arcs="//@noeud.29 //@noeud.30" name="Developpement_running"/>
+  <noeud xsi:type="PetriNet:Places" arcs="//@noeud.32" name="Developpement_finished"/>
+  <noeud xsi:type="PetriNet:Transitions" arcs="//@noeud.28 //@noeud.29 //@noeud.31 //@noeud.57 //@noeud.64" name="start_Developpement"/>
+  <noeud xsi:type="PetriNet:Transitions" arcs="//@noeud.30 //@noeud.32" name="finish_Developpement"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.22" transitions="//@noeud.26" name="A_Developpement_ready_to_start" place2transition="true"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.24" transitions="//@noeud.26" name="A_Developpement_ready_to_start"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.24" transitions="//@noeud.27" name="A_Developpement_ready_to_start" place2transition="true"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.23" transitions="//@noeud.26" name="A_Developpement_start_to_started"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.25" transitions="//@noeud.27" name="A_Developpement_finish_to_finished"/>
+  <noeud xsi:type="PetriNet:Places" jetons="1" arcs="//@noeud.39" name="Tests_ready"/>
+  <noeud xsi:type="PetriNet:Places" arcs="//@noeud.42" name="Tests_started"/>
+  <noeud xsi:type="PetriNet:Places" arcs="//@noeud.40 //@noeud.41" name="Tests_running"/>
+  <noeud xsi:type="PetriNet:Places" arcs="//@noeud.43 //@noeud.56" name="Tests_finished"/>
+  <noeud xsi:type="PetriNet:Transitions" arcs="//@noeud.39 //@noeud.40 //@noeud.42 //@noeud.58 //@noeud.65" name="start_Tests"/>
+  <noeud xsi:type="PetriNet:Transitions" arcs="//@noeud.41 //@noeud.43" name="finish_Tests"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.33" transitions="//@noeud.37" name="A_Tests_ready_to_start" place2transition="true"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.35" transitions="//@noeud.37" name="A_Tests_ready_to_start"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.35" transitions="//@noeud.38" name="A_Tests_ready_to_start" place2transition="true"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.34" transitions="//@noeud.37" name="A_Tests_start_to_started"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.36" transitions="//@noeud.38" name="A_Tests_finish_to_finished"/>
+  <noeud xsi:type="PetriNet:Places" jetons="1" arcs="//@noeud.50" name="Integration_ready"/>
+  <noeud xsi:type="PetriNet:Places" arcs="//@noeud.53" name="Integration_started"/>
+  <noeud xsi:type="PetriNet:Places" arcs="//@noeud.51 //@noeud.52" name="Integration_running"/>
+  <noeud xsi:type="PetriNet:Places" arcs="//@noeud.54 //@noeud.55 //@noeud.57" name="Integration_finished"/>
+  <noeud xsi:type="PetriNet:Transitions" arcs="//@noeud.50 //@noeud.51 //@noeud.53 //@noeud.56" name="start_Integration"/>
+  <noeud xsi:type="PetriNet:Transitions" arcs="//@noeud.52 //@noeud.54" name="finish_Integration"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.44" transitions="//@noeud.48" name="A_Integration_ready_to_start" place2transition="true"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.46" transitions="//@noeud.48" name="A_Integration_ready_to_start"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.46" transitions="//@noeud.49" name="A_Integration_ready_to_start" place2transition="true"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.45" transitions="//@noeud.48" name="A_Integration_start_to_started"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.47" transitions="//@noeud.49" name="A_Integration_finish_to_finished"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.47" transitions="//@noeud.4" name="WS_Integration_finishToStart_Analyse" place2transition="true"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.36" transitions="//@noeud.48" name="WS_Tests_finishToStart_Integration" place2transition="true"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.47" transitions="//@noeud.26" name="WS_Integration_finishToStart_Developpement" place2transition="true"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.23" transitions="//@noeud.37" name="WS_Developpement_startToStart_Tests" place2transition="true"/>
+  <noeud xsi:type="PetriNet:Places" jetons="2" arcs="//@noeud.63" name="ChefDeProjet"/>
+  <noeud xsi:type="PetriNet:Places" jetons="4" arcs="//@noeud.64" name="Developpeur"/>
+  <noeud xsi:type="PetriNet:Places" jetons="3" arcs="//@noeud.65" name="Testeur"/>
+  <noeud xsi:type="PetriNet:Places" jetons="5" arcs="//@noeud.66" name="Machine"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.59" transitions="//@noeud.4" name="A_ChefDeProjet_Analyse" place2transition="true"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.60" transitions="//@noeud.26" name="A_Developpeur_Developpement" place2transition="true" envoie="2"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.61" transitions="//@noeud.37" name="A_Testeur_Tests" place2transition="true"/>
+  <noeud xsi:type="PetriNet:Arcs" places="//@noeud.62" transitions="//@noeud.15" name="A_Machine_Conception" place2transition="true" envoie="2"/>
+</PetriNet:Noeuds>

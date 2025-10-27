@@ -1,0 +1,156 @@
+-- @path SimplePDL=/fr.n7.simplePDL/SimplePDL.ecore
+-- @path PetriNet=/fr.n7.petriNet/PetriNet.ecore
+
+module SimplePDL2PetriNet;
+create OUT : PetriNet from IN : SimplePDL;
+
+helper context SimplePDL!ProcessElement def: getProcess() : SimplePDL!Process =
+	SimplePDL!Process.allInstances()->any(p | p.processElements->includes(self));
+
+rule Process2Noeuds {
+	from process : SimplePDL!Process
+	to noeuds : PetriNet!Noeuds(
+		name <- process.name
+	)
+}
+
+rule WD2SousReseau {
+from wd : SimplePDL!WorkDefinition
+	to
+		-- Places
+		p_ready   : PetriNet!Places(
+			noeuds <- thisModule.resolveTemp(wd.getProcess(), 'noeuds'),
+			name   <- wd.name + '_ready',
+			jetons <- 1
+		),
+		p_started : PetriNet!Places(
+			noeuds <- thisModule.resolveTemp(wd.getProcess(), 'noeuds'),
+			name   <- wd.name + '_started',
+			jetons <- 0
+		),
+		p_running   : PetriNet!Places(
+			noeuds <- thisModule.resolveTemp(wd.getProcess(), 'noeuds'),
+			name   <- wd.name + '_running',
+			jetons <- 0
+		),
+		p_finished: PetriNet!Places(
+			noeuds <- thisModule.resolveTemp(wd.getProcess(), 'noeuds'),
+			name   <- wd.name + '_finished',
+			jetons <- 0
+		),
+
+		-- Transitions
+		t_start : PetriNet!Transitions(
+			noeuds <- thisModule.resolveTemp(wd.getProcess(), 'noeuds'),
+			name   <- 'start_' + wd.name
+		),
+		t_finish : PetriNet!Transitions(
+			noeuds <- thisModule.resolveTemp(wd.getProcess(), 'noeuds'),
+			name   <- 'finish_' + wd.name
+		),
+		
+		-- Arcs internes
+		a_ready_to_start : PetriNet!Arcs(
+			noeuds          <- thisModule.resolveTemp(wd.getProcess(), 'noeuds'),
+			name            <- 'A_' + wd.name + '_ready_to_start',
+			readArc         <- false,
+			place2transition<- true,
+			envoie          <- 1,
+			places          <- p_ready,
+			transitions     <- t_start 	
+		),
+		a_running_to_start : PetriNet!Arcs(
+			noeuds          <- thisModule.resolveTemp(wd.getProcess(), 'noeuds'),
+			name            <- 'A_' + wd.name + '_ready_to_start',
+			readArc         <- false,
+			place2transition<- false,
+			envoie          <- 1,
+			places          <- p_running,
+			transitions     <- t_start 	
+		),
+		a_running_to_finish : PetriNet!Arcs(
+			noeuds          <- thisModule.resolveTemp(wd.getProcess(), 'noeuds'),
+			name            <- 'A_' + wd.name + '_ready_to_start',
+			readArc         <- false,
+			place2transition<- true,
+			envoie          <- 1,
+			places          <- p_running,
+			transitions     <- t_finish 	
+		),
+		a_start_to_started : PetriNet!Arcs(
+			noeuds          <- thisModule.resolveTemp(wd.getProcess(), 'noeuds'),
+			name            <- 'A_' + wd.name + '_start_to_started',
+			readArc         <- false,
+			place2transition<- false,
+			envoie          <- 1,
+			places          <- p_started,
+			transitions     <- t_start
+		),
+		a_finish_to_finished : PetriNet!Arcs(
+			noeuds          <- thisModule.resolveTemp(wd.getProcess(), 'noeuds'),
+			name            <- 'A_' + wd.name + '_finish_to_finished',
+			readArc         <- false,
+			place2transition<- false,
+			envoie          <- 1,
+			places          <- p_finished,
+			transitions     <- t_finish
+		)
+}
+
+rule WS2Arc {
+	from ws : SimplePDL!WorkSequence
+	to a : PetriNet!Arcs(
+		noeuds          <- thisModule.resolveTemp(ws.predecessor.getProcess(), 'noeuds'),
+		name            <- 'WS_' + ws.predecessor.name + '_' + ws.linkType.toString() + '_' + ws.successor.name,
+		readArc         <- false,
+		place2transition<- true,
+		envoie          <- 1,
+		places          <- thisModule.depPlace(ws),
+		transitions     <- thisModule.depTransition(ws)
+	)
+}
+
+-- Détermine la place source de la dépendance
+helper def: depPlace(ws : SimplePDL!WorkSequence) : PetriNet!Places =
+	if ws.linkType = #startToStart or ws.linkType = #startToFinish then
+		thisModule.resolveTemp(ws.predecessor, 'p_started')
+	else
+		thisModule.resolveTemp(ws.predecessor, 'p_finished')
+	endif;
+
+-- Détermine la transition cible de la dépendance
+helper def: depTransition(ws : SimplePDL!WorkSequence) : PetriNet!Transitions =
+	if ws.linkType = #startToStart or ws.linkType = #finishToStart then
+		thisModule.resolveTemp(ws.successor, 't_start')
+	else
+		thisModule.resolveTemp(ws.successor, 't_finish')
+	endif;
+
+
+rule Ressource2Place {
+	from r : SimplePDL!Ressources
+	to p : PetriNet!Places(
+		noeuds <- thisModule.resolveTemp(r.getProcess(), 'noeuds'),
+		name   <- r.name,
+		jetons <- r.quantite
+	)
+}
+
+
+rule Consommateur2Arc {
+	from c : SimplePDL!Consommateur
+	to a : PetriNet!Arcs(
+		noeuds          <- thisModule.resolveTemp(c.getProcess(), 'noeuds'),
+		name            <- 'A_' + c.ressources.name + '_' + c.workdefinition.name,
+		readArc         <- not c.consomme,
+		place2transition<- true,
+		envoie          <- if c.consommation > 0 then c.consommation else 1 endif,
+		places          <- thisModule.resolveTemp(c.ressources, 'p'),
+		transitions     <- thisModule.resolveTemp(c.workdefinition, 't_start')
+	)
+}
+
+		
+
+		
+		

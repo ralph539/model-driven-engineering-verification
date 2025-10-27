@@ -1,0 +1,5 @@
+op finished = Analyse_finished /\ Conception_finished /\ Developpement_finished /\ Tests_finished /\ Integration_finished;
+[] (finished => dead);
+[] <> dead;
+[] (dead => finished);
+[] <> finished;

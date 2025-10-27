@@ -1,0 +1,3 @@
+digraph  {
+
+    wd2 -> wd1    wd1 -> wd2}

@@ -1,0 +1,28 @@
+# Eclipse / Build files
+bin/
+.settings/
+.metadata/
+*.log
+*.tmp
+*.emtl
+*.asm
+*.aird
+*.genmodel
+*.classpath
+*.project
+
+# Generated / temp
+*.class
+*.zip
+*.tar.gz
+*.aux
+*.out
+*.toc
+*.pdf~
+results/*.html
+results/*.ltl
+results/*.net
+
+# OS
+.DS_Store
+Thumbs.db
